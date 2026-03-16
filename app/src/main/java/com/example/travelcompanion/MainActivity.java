@@ -31,17 +31,9 @@ import com.example.travelcompanion.utils.ValidationUtils;
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
-    private final String[] currencyUnits = { "USD", "AUD", "EUR", "JPY", "GBP"};
-
-    private final String[] temperatureUnits = { "CELSIUS", "FAHRENHEIT", "KELVIN"};
-
-    private final String[] fuelUnits = { "MPG",
-            "KM_PER_LITER",
-            "GALLON",
-            "LITER",
-            "NAUTICAL_MILE",
-            "KILOMETER"
-    };
+    private final String[] currencyUnits = {"USD", "AUD", "EUR", "JPY", "GBP"};
+    private final String[] temperatureUnits = {"Celsius", "Fahrenheit", "Kelvin"};
+    private final String[] fuelUnits = {"MPG", "KM/L", "Gallon", "Litre", "Nautical Mile", "Kilometer"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -132,8 +124,8 @@ public class MainActivity extends AppCompatActivity {
         String from = binding.fromUnitSpinner.getSelectedItem().toString();
         String to =  binding.toUnitSpinner.getSelectedItem().toString();
 
-        UnitType fromUnit = UnitType.valueOf(from.toUpperCase());
-        UnitType toUnit = UnitType.valueOf(to.toUpperCase());
+        UnitType fromUnit = UnitType.fromDisplayName(from);
+        UnitType toUnit = UnitType.fromDisplayName(to);
 
         if (ValidationUtils.isNegative(value) && !category.equals("Temperature")) {
             Toast.makeText(this, "Negative values not allowed for this conversion", Toast.LENGTH_SHORT).show();
@@ -232,4 +224,5 @@ public class MainActivity extends AppCompatActivity {
         binding.fromUnitSpinner.setSelection(0); // USD
         binding.toUnitSpinner.setSelection(1);   // AUD
     }
+
 }
