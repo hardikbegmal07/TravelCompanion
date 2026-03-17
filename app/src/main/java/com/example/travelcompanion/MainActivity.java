@@ -60,6 +60,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 validateInputs();
+
             }
         });
 
@@ -199,6 +200,10 @@ public class MainActivity extends AppCompatActivity {
     private void validateInputs() {
 
         String input = binding.etInputValue.getText().toString().trim();
+
+        if(input.isEmpty()) {
+            binding.tvResult.setText("");
+        }
 
         boolean validInput = ValidationUtils.isNumeric(input) && Double.parseDouble(input) != 0;
 

@@ -23,8 +23,8 @@
         android:id="@+id/categorySpinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="5dp"
         android:layout_margin="10dp"
+        android:background="@drawable/spinner_border"
         app:layout_constraintTop_toBottomOf="@id/tvAppHeading" />
 
     <EditText
@@ -32,28 +32,28 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:importantForAutofill="no"
-        android:paddingHorizontal="15dp"
         android:paddingVertical="7dp"
-        android:layout_margin="10dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginHorizontal="20dp"
         android:inputType="numberDecimal"
         android:hint="@string/enter_value"
-        android:background="@android:color/transparent"
         app:layout_constraintTop_toBottomOf="@id/categorySpinner" />
 
     <Spinner
         android:id="@+id/fromUnitSpinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="5dp"
-        android:layout_margin="10dp"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="30dp"
+        android:background="@drawable/spinner_border"
         app:layout_constraintTop_toBottomOf="@id/etInputValue" />
 
     <Spinner
         android:id="@+id/toUnitSpinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="5dp"
         android:layout_margin="10dp"
+        android:background="@drawable/spinner_border"
         app:layout_constraintTop_toBottomOf="@id/fromUnitSpinner" />
 
     <Button
