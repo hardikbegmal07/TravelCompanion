@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Toast;
@@ -18,6 +19,7 @@ import com.example.travelcompanion.converters.CurrencyConverter;
 import com.example.travelcompanion.converters.FuelConverter;
 import com.example.travelcompanion.converters.TemperatureConverter;
 import com.example.travelcompanion.databinding.ActivityMainBinding;
+import com.example.travelcompanion.model.ConversionResult;
 import com.example.travelcompanion.model.UnitType;
 import com.example.travelcompanion.utils.ValidationUtils;
 
@@ -86,7 +88,10 @@ public class MainActivity extends AppCompatActivity {
 
         settingSpinners();
 
-        binding.btnConvert.setOnClickListener(v -> performConversion());
+        binding.btnConvert.setOnClickListener(v -> {
+            hideKeyboard();
+            performConversion();
+        });
 
     }
 
@@ -94,11 +99,6 @@ public class MainActivity extends AppCompatActivity {
     private void performConversion() {
 
         String input = binding.etInputValue.getText().toString().trim();
-
-//        if(input.isEmpty()) {
-//            Toast.makeText(this, "Please enter a value", Toast.LENGTH_SHORT).show();
-//            return;
-//        }
 
         // checking if the input field is empty or not
         if(ValidationUtils.isEmpty(input)) {
@@ -134,12 +134,12 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if(fromUnit.equals(toUnit)) {
-            binding.tvResult.setText(String.valueOf(value));
+            binding.tvResult.setText("");
             Toast.makeText(this, "Same units selected", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        double result = 0;
+        ConversionResult result = new ConversionResult(0.0, toUnit.getDisplayName());
 
         if(category.equals("Currency")) {
             result = CurrencyConverter.convert(fromUnit, toUnit, value);
@@ -153,7 +153,7 @@ public class MainActivity extends AppCompatActivity {
             result = FuelConverter.convert(fromUnit, toUnit, value);
         }
 
-        binding.tvResult.setText(String.format("%.2f", result));
+        binding.tvResult.setText(result.toString());
     }
 
     private void settingSpinners() {
@@ -212,6 +212,8 @@ public class MainActivity extends AppCompatActivity {
 
         binding.btnConvert.setAlpha(1f);
         binding.btnConvert.setEnabled(validInput && fromSelected && toSelected);
+
+        binding.tvResult.setText("");
     }
 
     private void setupUnitSpinner(String[] units) {
@@ -228,6 +230,14 @@ public class MainActivity extends AppCompatActivity {
         // default selection for currency
         binding.fromUnitSpinner.setSelection(0); // USD
         binding.toUnitSpinner.setSelection(1);   // AUD
+    }
+
+    private void hideKeyboard() {
+        View view = this.getCurrentFocus();
+        if (view != null) {
+            InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+        }
     }
 
 }

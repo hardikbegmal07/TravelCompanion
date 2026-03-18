@@ -1,7 +1,10 @@
 <resources>
     <string name="app_name">TravelCompanion</string>
     <string name="app_heading">Travel Companion Converter</string>
-    <string name="enter_value">Enter Value:</string>
+    <string name="enter_value">Enter Value</string>
     <string name="convert">Convert</string>
     <string name="result">Result:</string>
+    <string name="conversion_type">Type of Conversion</string>
+    <string name="from">From</string>
+    <string name="to">To</string>
 </resources>

@@ -1,10 +1,11 @@
 package com.example.travelcompanion.converters;
 
+import com.example.travelcompanion.model.ConversionResult;
 import com.example.travelcompanion.model.UnitType;
 
 public class CurrencyConverter {
 
-    public static double convert(UnitType from, UnitType to, double amount) {
+    public static ConversionResult convert(UnitType from, UnitType to, double amount) {
 
         double usdAmount = 0;
 
@@ -16,14 +17,16 @@ public class CurrencyConverter {
             case GBP: usdAmount = amount / 0.78; break;
         }
 
+        double result = 0.0;
+
         switch (to) {
-            case USD: return usdAmount;
-            case AUD: return usdAmount * 1.55;
-            case EUR: return usdAmount * 0.92;
-            case JPY: return usdAmount * 148.50;
-            case GBP: return usdAmount * 0.78;
+            case USD: result = usdAmount; break;
+            case AUD: result = usdAmount * 1.55; break;
+            case EUR: result = usdAmount * 0.92; break;
+            case JPY: result = usdAmount * 148.50; break;
+            case GBP: result = usdAmount * 0.78; break;
         }
 
-        return 0;
+        return new ConversionResult(result, to.getDisplayName());
     }
 }
