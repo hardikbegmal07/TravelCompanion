@@ -1,7 +1,5 @@
 package com.example.travelcompanion.converters;
 
-// similarly we will be making fuel and temperature converters
-
 import com.example.travelcompanion.model.UnitType;
 
 public class CurrencyConverter {
