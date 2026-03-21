@@ -49,7 +49,7 @@
         android:layout_marginHorizontal="20dp"
         android:inputType="numberDecimal"
         android:hint="@string/enter_value"
-        android:textColorHint="#BAB2B2"
+        android:textColorHint="?android:textColorHint"
         app:layout_constraintTop_toBottomOf="@id/categorySpinner" />
 
     <TextView
